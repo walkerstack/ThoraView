@@ -1,13 +1,8 @@
-<p align="center"><img src="assets/banner.png" alt="RadioLens"/></p>
+# ThoraView
 
-<h1 align="center">RadioLens</h1>
-<p align="center">Clinical-grade chest X-ray pneumonia detection with cross-validated deep learning</p>
+**Clinical-grade chest X-ray pneumonia detection with cross-validated deep learning**
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+" />
-  <img src="https://img.shields.io/badge/status-beta-orange.svg" alt="Beta" />
-</p>
+Python 3.10+ · MIT License · Beta
 
 ---
 
@@ -15,7 +10,7 @@
 [What It Does](#what-it-does) |
 [Architecture](#architecture) |
 [Getting Started](#getting-started) |
-[Using RadioLens](#using-radiolens) |
+[Using ThoraView](#using-thoraview) |
 [API Reference](#api-reference) |
 [CLI Reference](#cli-reference) |
 [Configuration](#configuration) |
@@ -25,11 +20,13 @@
 [Contributing](#contributing) |
 [License](#license)
 
+> **Note:** the Python package, CLI entry points, and environment variables retain their original `radiolens` / `RADIOLENS_` identifiers for compatibility — every command and setting below is copy-paste accurate.
+
 ---
 
 ## What It Does
 
-RadioLens classifies chest X-ray images as **NORMAL** or **PNEUMONIA** using a MobileNetV2 backbone fine-tuned on the Kaggle Chest X-Ray Images (Pneumonia) dataset. Every prediction includes a raw probability, a confidence score, and a certainty tier (HIGH / MODERATE / LOW) derived from how far the sigmoid output is from the decision boundary.
+ThoraView classifies chest X-ray images as **NORMAL** or **PNEUMONIA** using a MobileNetV2 backbone fine-tuned on the Kaggle Chest X-Ray Images (Pneumonia) dataset. Every prediction includes a raw probability, a confidence score, and a certainty tier (HIGH / MODERATE / LOW) derived from how far the sigmoid output is from the decision boundary.
 
 The system is validated with a stratified internal split (70/20/10) and cross-operator validation on an independent 107-image external dataset. Bootstrap resampling (n=1000) tests whether the AUC difference between the two populations is statistically significant (p=0.978, 95% CI for ΔAUC: [−0.0115, 0.0099]).
 
@@ -39,9 +36,7 @@ The system is validated with a stratified internal split (70/20/10) and cross-op
 
 ## Architecture
 
-<p align="center"><img src="assets/architecture.png" alt="RadioLens architecture diagram" width="720" /></p>
-
-RadioLens has five distinct layers:
+ThoraView has five distinct layers:
 
 | Layer | Modules | Responsibility |
 |---|---|---|
@@ -85,7 +80,7 @@ Raw file (JPEG / PNG / DICOM)
 ### Prerequisites
 
 - Python 3.10 or later
-- [Docker](https://docs.docker.com/get-docker/) (recommended for the quickest path)
+- Docker (recommended for the quickest path)
 - Trained model weights file (`best_weights.keras` or `best_weights.h5`)
 
 ### Obtain model weights
@@ -95,10 +90,6 @@ The weights file is not bundled in this repository. Place it at `model/best_weig
 ### Option 1 -- Docker Compose (recommended)
 
 ```bash
-# Clone the repo
-git clone <repo-url>
-cd radiolens
-
 # Place model weights
 mkdir -p model
 cp /path/to/best_weights.keras model/
@@ -138,13 +129,11 @@ make test-fast
 
 ---
 
-## Using RadioLens
+## Using ThoraView
 
 ### Web dashboard
 
 Open `http://localhost:8501` in a browser. Upload a JPEG, PNG, or DICOM file. The dashboard displays the label, probability, and confidence tier, and lets you download a PDF report.
-
-<!-- TODO: capture screenshots of the dashboard and save as assets/dashboard-upload.png, assets/dashboard-result.png -->
 
 ### REST API
 
@@ -345,7 +334,7 @@ python -m radiolens.api.server
 uvicorn radiolens.api.server:app --host 0.0.0.0 --port 8000
 ```
 
-The port is read from the `PORT` environment variable (for Render/Railway compatibility) or `RADIOLENS_API_PORT`, defaulting to `8000`.
+The port is read from the `PORT` environment variable (for PaaS compatibility) or `RADIOLENS_API_PORT`, defaulting to `8000`.
 
 ---
 
@@ -447,6 +436,21 @@ The three fractions must sum to exactly 1.0; the settings validator raises an er
 
 ---
 
+## Further Documentation
+
+Detailed guides live in the `docs/` folder:
+
+| Document | Contents |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Layer-by-layer architecture reference |
+| [docs/api-reference.md](docs/api-reference.md) | Full API documentation |
+| [docs/configuration.md](docs/configuration.md) | Complete configuration reference |
+| [docs/deployment.md](docs/deployment.md) | Deployment guide |
+| [docs/development.md](docs/development.md) | Development workflow |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Common problems and fixes |
+
+---
+
 ## Contributing
 
 Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the full process.
@@ -471,7 +475,7 @@ make test-fast
 make test
 ```
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org). Commit messages must start with `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, or `chore:`.
+This project uses Conventional Commits. Commit messages must start with `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, or `chore:`.
 
 Pull requests should include tests for new behaviour and must pass `make lint`, `make typecheck`, and `make test-fast` in CI.
 
@@ -479,4 +483,4 @@ Pull requests should include tests for new behaviour and must pass `make lint`, 
 
 ## License
 
-[MIT](LICENSE) -- see the LICENSE file for full text.
+MIT -- see the [LICENSE](LICENSE) file for full text.
